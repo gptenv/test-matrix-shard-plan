@@ -1,0 +1,72 @@
+{
+  "request": {
+    "shards": [
+      {
+        "id": "one",
+        "capabilities": [
+          "linux"
+        ]
+      },
+      {
+        "id": "two",
+        "capabilities": [
+          "linux",
+          "gpu"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "id": "unit",
+        "seconds": 5,
+        "needs": [
+          "linux"
+        ]
+      },
+      {
+        "id": "render",
+        "seconds": 15,
+        "needs": [
+          "gpu"
+        ]
+      },
+      {
+        "id": "integration",
+        "seconds": 8,
+        "needs": [
+          "linux"
+        ]
+      },
+      {
+        "id": "ios",
+        "seconds": 1,
+        "needs": [
+          "ios"
+        ]
+      }
+    ]
+  },
+  "result": {
+    "estimated_seconds": 15,
+    "unassigned": [
+      "ios"
+    ],
+    "shards": [
+      {
+        "id": "one",
+        "seconds": 13,
+        "tests": [
+          "integration",
+          "unit"
+        ]
+      },
+      {
+        "id": "two",
+        "seconds": 15,
+        "tests": [
+          "render"
+        ]
+      }
+    ]
+  }
+}
